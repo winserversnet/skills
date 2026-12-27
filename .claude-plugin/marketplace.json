@@ -1,0 +1,14 @@
+{
+  "name": "winservers",
+  "owner": {
+    "name": "Winservers.NET"
+  },
+  "plugins": [
+    {
+      "name": "winservers",
+      "source": "./",
+      "description": "Skills for running MetaTrader on a Windows server: size a server, connect an AI assistant to a Winservers VPS, find out why an Expert Advisor stopped."
+    }
+  ],
+  "description": "Winservers.NET skills for MetaTrader on Windows servers."
+}

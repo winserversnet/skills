@@ -1,0 +1,12 @@
+{
+  "name": "winservers",
+  "version": "0.1.0",
+  "description": "Skills for running MetaTrader on a Windows server: size a server, connect an AI assistant to a Winservers VPS, find out why an Expert Advisor stopped.",
+  "license": "Apache-2.0",
+  "homepage": "https://winservers.net/for-ai-assistants/",
+  "repository": "https://github.com/winserversnet/skills",
+  "author": {
+    "name": "Winservers.NET",
+    "url": "https://winservers.net/"
+  }
+}
