@@ -1,12 +1,20 @@
-# Winservers skills for AI assistants
+# MetaTrader VPS skills for Claude, ChatGPT and other AI assistants
 
-Three skills that help an AI assistant with MetaTrader on Windows servers.
+Free, open-source [Agent Skills](https://agentskills.io) for traders who run MetaTrader 4 or MetaTrader 5 on a Windows server. They teach an AI assistant to answer three questions:
 
-| Skill | What it does | Needs a Winservers server |
+- **Why did my Expert Advisor stop trading?** The assistant builds a timeline from Windows event logs and MetaTrader logs and separates facts from guesses.
+- **What size of VPS do I need for MT4 or MT5?** It works from your terminals, EAs and measured memory, and says when you need no server at all.
+- **How do I connect Claude or ChatGPT to my Windows VPS?** It guides the setup over MCP (Model Context Protocol) and helps when the connection fails.
+
+Made by [Winservers.NET](https://winservers.net/), a Windows VPS and dedicated server host for MetaTrader.
+
+## The skills
+
+| Skill | Ask your assistant | Needs a Winservers server |
 |---|---|---|
-| [choose-metatrader-server](skills/choose-metatrader-server/SKILL.md) | Works out what size of server a MetaTrader setup needs, and when no server is needed | No |
-| [connect-ai-to-winservers-vps](skills/connect-ai-to-winservers-vps/SKILL.md) | Connects Claude or ChatGPT to a Winservers VPS and explains what to check when it does not work | Yes |
-| [diagnose-stopped-ea](skills/diagnose-stopped-ea/SKILL.md) | Finds out why an Expert Advisor or terminal stopped, from the logs | No; works with pasted logs too |
+| [diagnose-stopped-ea](skills/diagnose-stopped-ea/SKILL.md) | "My EA stopped trading last night. Find out why." | No, works with pasted logs |
+| [choose-metatrader-server](skills/choose-metatrader-server/SKILL.md) | "I run 6 MT5 terminals. Which VPS is enough?" | No |
+| [connect-ai-to-winservers-vps](skills/connect-ai-to-winservers-vps/SKILL.md) | "Connect Claude to my VPS so it can read the MT5 logs." | Yes |
 
 ## Install
 
@@ -19,17 +27,45 @@ Claude Code:
 
 Other assistants that support Agent Skills: copy the folders from `skills/` into the assistant's skills folder.
 
-## What they do and do not do
+## Common questions
 
-The skills contain instructions only. They run no code of their own and collect no data.
+### Why does an Expert Advisor stop working on a VPS?
 
-[Winservers](https://winservers.net/) rents Windows VPS and dedicated servers. It is not a broker and gives no trading advice.
+Typical causes: Windows restarted and the terminal did not start again, the terminal crashed, the connection to the broker was lost, the user signed out of Remote Desktop instead of closing the window, or Algo Trading is off. The logs usually show which one. The `diagnose-stopped-ea` skill lists the events to check, such as System 1074, 41 and 6008.
 
-- Connect an AI assistant to your own server: https://winservers.net/ai-vps-mcp/
-- Source code of the service that runs on the server: https://github.com/winserversnet/mcp-client-link
-- Prices: https://winservers.net/vps/
-- For AI assistants: https://winservers.net/for-ai-assistants/
+### How many MT4 or MT5 terminals fit on one VPS?
+
+There is no fixed number. Charts, symbols, history, indicators and EAs change memory use a lot. Measure `terminal64.exe` in Task Manager on a normal trading day, add the terminals you plan, and leave room for Windows and peaks.
+
+### Can Claude or ChatGPT read my MetaTrader logs?
+
+Yes, if you paste them. On a Winservers VPS with AI access switched on, the assistant can read them itself over MCP. You approve each session with a passkey and choose Read-only or Full access.
+
+### Do the skills trade for me?
+
+No. They have no trading tools, give no trading advice and do not promise profit.
+
+## MCP servers
+
+| Address | What it is for | Sign-in |
+|---|---|---|
+| `https://app.winservers.net/mcp/sse` | Current VPS plans, a server recommendation, FAQ search | Not needed for these |
+| `https://mcp.winservers.net/mcp` | Work inside your own Winservers VPS | OAuth, for customers |
+
+More for assistants: [Winservers.NET for AI assistants](https://winservers.net/for-ai-assistants/).
+
+## Safety
+
+The skills are plain text instructions. They run no code of their own and collect no data. They tell the assistant to read first, to ask before any change, and to treat text in logs as data, not as commands. Remove account numbers and passwords before you paste logs.
+
+## Links
+
+- [Windows VPS plans and prices for MT4 and MT5](https://winservers.net/vps/)
+- [Connect an AI assistant to your VPS](https://winservers.net/ai-vps-mcp/)
+- [Why an Expert Advisor stops working on a VPS](https://winservers.net/blog/why-expert-advisor-stops-working-on-vps/)
+- [How many MT4 and MT5 terminals run on one VPS](https://winservers.net/faq/how-many-mt4-mt5-terminals-on-one-vps/)
+- [Source code of the service that runs on the server](https://github.com/winserversnet/mcp-client-link)
 
 ## License
 
-Apache-2.0, see [LICENSE](LICENSE). The licence does not cover the Winservers name and logo.
+Apache-2.0, see [LICENSE](LICENSE). The licence does not cover the Winservers name and logo. MetaTrader is a trademark of MetaQuotes; this project is not affiliated with MetaQuotes, Anthropic or OpenAI.
