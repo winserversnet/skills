@@ -18,14 +18,31 @@ Made by [Winservers.NET](https://winservers.net/), a Windows VPS and dedicated s
 
 ## Install
 
-Claude Code:
+The skills use the open Agent Skills format, so they are not tied to one assistant.
+
+**Claude Code**
 
 ```
 /plugin marketplace add winserversnet/skills
 /plugin install winservers@winservers
 ```
 
-Other assistants that support Agent Skills: copy the folders from `skills/` into the assistant's skills folder.
+**OpenAI Codex CLI** (run in a terminal)
+
+```
+codex plugin marketplace add winserversnet/skills
+codex plugin add winservers@winservers
+```
+
+Then start a new Codex session and ask your question, or type `$` to pick a skill.
+
+**Other assistants that support Agent Skills**
+
+Copy the folders from `skills/` into the assistant's skills folder. For one project in Codex that is `.agents/skills/`.
+
+**ChatGPT or Claude without skills**
+
+Open a [SKILL.md](skills/diagnose-stopped-ea/SKILL.md) file, paste its text into the chat and add your question. Remove account numbers and passwords from logs first.
 
 ## Common questions
 
